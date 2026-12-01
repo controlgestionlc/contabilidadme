@@ -2,17 +2,17 @@
   "autor": "mindicador.cl",
   "bitcoin": {
     "codigo": "bitcoin",
-    "fecha": "2026-11-29T03:00:00.000Z",
+    "fecha": "2026-11-01T03:00:00.000Z",
     "nombre": "Bitcoin",
     "unidad_medida": "Dólar",
-    "valor": 59978.02
+    "valor": 78242.98
   },
   "dolar": {
     "codigo": "dolar",
-    "fecha": "2026-11-30T03:00:00.000Z",
+    "fecha": "2026-12-01T03:00:00.000Z",
     "nombre": "Dólar observado",
     "unidad_medida": "Pesos",
-    "valor": 1033.62
+    "valor": 1034.97
   },
   "dolar_intercambio": {
     "codigo": "dolar_intercambio",
@@ -23,12 +23,12 @@
   },
   "euro": {
     "codigo": "euro",
-    "fecha": "2026-11-30T03:00:00.000Z",
+    "fecha": "2026-12-01T03:00:00.000Z",
     "nombre": "Euro",
     "unidad_medida": "Pesos",
-    "valor": 1130.63
+    "valor": 1125.21
   },
-  "fecha": "2026-11-30T23:00:00.000Z",
+  "fecha": "2026-12-01T07:00:00.000Z",
   "imacec": {
     "codigo": "imacec",
     "fecha": "2026-09-01T04:00:00.000Z",
@@ -45,17 +45,17 @@
   },
   "ivp": {
     "codigo": "ivp",
-    "fecha": "2026-11-30T03:00:00.000Z",
+    "fecha": "2026-12-01T03:00:00.000Z",
     "nombre": "Indice de valor promedio (IVP)",
     "unidad_medida": "Pesos",
-    "valor": 42914.63
+    "valor": 42918.65
   },
   "libra_cobre": {
     "codigo": "libra_cobre",
-    "fecha": "2026-11-30T03:00:00.000Z",
+    "fecha": "2026-12-01T03:00:00.000Z",
     "nombre": "Libra de Cobre",
     "unidad_medida": "Dólar",
-    "valor": 5.38
+    "valor": 5.56
   },
   "tasa_desempleo": {
     "codigo": "tasa_desempleo",
@@ -66,24 +66,24 @@
   },
   "tpm": {
     "codigo": "tpm",
-    "fecha": "2026-11-30T03:00:00.000Z",
+    "fecha": "2026-12-01T03:00:00.000Z",
     "nombre": "Tasa Política Monetaria (TPM)",
     "unidad_medida": "Porcentaje",
     "valor": 4.5
   },
   "uf": {
     "codigo": "uf",
-    "fecha": "2026-11-30T03:00:00.000Z",
+    "fecha": "2026-12-01T03:00:00.000Z",
     "nombre": "Unidad de fomento (UF)",
     "unidad_medida": "Pesos",
-    "valor": 41439.89
+    "valor": 41446.78
   },
   "utm": {
     "codigo": "utm",
-    "fecha": "2026-11-01T03:00:00.000Z",
+    "fecha": "2026-12-01T03:00:00.000Z",
     "nombre": "Unidad Tributaria Mensual (UTM)",
     "unidad_medida": "Pesos",
-    "valor": 72440
+    "valor": 72802
   },
   "version": "1.7.0"
 }
