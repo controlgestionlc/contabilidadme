@@ -2,17 +2,17 @@
   "autor": "mindicador.cl",
   "bitcoin": {
     "codigo": "bitcoin",
-    "fecha": "2026-11-25T03:00:00.000Z",
+    "fecha": "2026-11-29T03:00:00.000Z",
     "nombre": "Bitcoin",
     "unidad_medida": "Dólar",
-    "valor": 60383.43
+    "valor": 59978.02
   },
   "dolar": {
     "codigo": "dolar",
-    "fecha": "2026-11-27T03:00:00.000Z",
+    "fecha": "2026-11-30T03:00:00.000Z",
     "nombre": "Dólar observado",
     "unidad_medida": "Pesos",
-    "valor": 1037.91
+    "valor": 1033.62
   },
   "dolar_intercambio": {
     "codigo": "dolar_intercambio",
@@ -23,12 +23,12 @@
   },
   "euro": {
     "codigo": "euro",
-    "fecha": "2026-11-27T03:00:00.000Z",
+    "fecha": "2026-11-30T03:00:00.000Z",
     "nombre": "Euro",
     "unidad_medida": "Pesos",
-    "valor": 1138.56
+    "valor": 1130.63
   },
-  "fecha": "2026-11-29T22:00:00.000Z",
+  "fecha": "2026-11-30T23:00:00.000Z",
   "imacec": {
     "codigo": "imacec",
     "fecha": "2026-09-01T04:00:00.000Z",
@@ -45,17 +45,17 @@
   },
   "ivp": {
     "codigo": "ivp",
-    "fecha": "2026-11-29T03:00:00.000Z",
+    "fecha": "2026-11-30T03:00:00.000Z",
     "nombre": "Indice de valor promedio (IVP)",
     "unidad_medida": "Pesos",
-    "valor": 42910.61
+    "valor": 42914.63
   },
   "libra_cobre": {
     "codigo": "libra_cobre",
-    "fecha": "2026-11-27T03:00:00.000Z",
+    "fecha": "2026-11-30T03:00:00.000Z",
     "nombre": "Libra de Cobre",
     "unidad_medida": "Dólar",
-    "valor": 5.27
+    "valor": 5.38
   },
   "tasa_desempleo": {
     "codigo": "tasa_desempleo",
@@ -66,17 +66,17 @@
   },
   "tpm": {
     "codigo": "tpm",
-    "fecha": "2026-11-27T03:00:00.000Z",
+    "fecha": "2026-11-30T03:00:00.000Z",
     "nombre": "Tasa Política Monetaria (TPM)",
     "unidad_medida": "Porcentaje",
     "valor": 4.5
   },
   "uf": {
     "codigo": "uf",
-    "fecha": "2026-11-29T03:00:00.000Z",
+    "fecha": "2026-11-30T03:00:00.000Z",
     "nombre": "Unidad de fomento (UF)",
     "unidad_medida": "Pesos",
-    "valor": 41433
+    "valor": 41439.89
   },
   "utm": {
     "codigo": "utm",
