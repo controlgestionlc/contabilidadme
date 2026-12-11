@@ -9,10 +9,10 @@
   },
   "dolar": {
     "codigo": "dolar",
-    "fecha": "2026-12-10T03:00:00.000Z",
+    "fecha": "2026-12-11T03:00:00.000Z",
     "nombre": "Dólar observado",
     "unidad_medida": "Pesos",
-    "valor": 1024.18
+    "valor": 1029.09
   },
   "dolar_intercambio": {
     "codigo": "dolar_intercambio",
@@ -23,12 +23,12 @@
   },
   "euro": {
     "codigo": "euro",
-    "fecha": "2026-12-10T03:00:00.000Z",
+    "fecha": "2026-12-11T03:00:00.000Z",
     "nombre": "Euro",
     "unidad_medida": "Pesos",
-    "valor": 1113.6
+    "valor": 1110.85
   },
-  "fecha": "2026-12-10T06:00:00.000Z",
+  "fecha": "2026-12-11T04:00:00.000Z",
   "imacec": {
     "codigo": "imacec",
     "fecha": "2026-10-01T03:00:00.000Z",
@@ -45,17 +45,17 @@
   },
   "ivp": {
     "codigo": "ivp",
-    "fecha": "2026-12-10T03:00:00.000Z",
+    "fecha": "2026-12-11T03:00:00.000Z",
     "nombre": "Indice de valor promedio (IVP)",
     "unidad_medida": "Pesos",
-    "valor": 42955.78
+    "valor": 42960.74
   },
   "libra_cobre": {
     "codigo": "libra_cobre",
-    "fecha": "2026-12-10T03:00:00.000Z",
+    "fecha": "2026-12-11T03:00:00.000Z",
     "nombre": "Libra de Cobre",
     "unidad_medida": "Dólar",
-    "valor": 5.5
+    "valor": 5.58
   },
   "tasa_desempleo": {
     "codigo": "tasa_desempleo",
@@ -66,17 +66,17 @@
   },
   "tpm": {
     "codigo": "tpm",
-    "fecha": "2026-12-10T03:00:00.000Z",
+    "fecha": "2026-12-11T03:00:00.000Z",
     "nombre": "Tasa Política Monetaria (TPM)",
     "unidad_medida": "Porcentaje",
     "valor": 4.5
   },
   "uf": {
     "codigo": "uf",
-    "fecha": "2026-12-10T03:00:00.000Z",
+    "fecha": "2026-12-11T03:00:00.000Z",
     "nombre": "Unidad de fomento (UF)",
     "unidad_medida": "Pesos",
-    "valor": 41509.95
+    "valor": 41517.96
   },
   "utm": {
     "codigo": "utm",
