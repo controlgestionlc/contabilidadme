@@ -28,7 +28,7 @@
     "unidad_medida": "Pesos",
     "valor": 1110.85
   },
-  "fecha": "2026-12-11T08:00:00.000Z",
+  "fecha": "2026-12-12T04:00:00.000Z",
   "imacec": {
     "codigo": "imacec",
     "fecha": "2026-10-01T03:00:00.000Z",
@@ -45,10 +45,10 @@
   },
   "ivp": {
     "codigo": "ivp",
-    "fecha": "2026-12-11T03:00:00.000Z",
+    "fecha": "2026-12-12T03:00:00.000Z",
     "nombre": "Indice de valor promedio (IVP)",
     "unidad_medida": "Pesos",
-    "valor": 42960.74
+    "valor": 42965.7
   },
   "libra_cobre": {
     "codigo": "libra_cobre",
@@ -73,10 +73,10 @@
   },
   "uf": {
     "codigo": "uf",
-    "fecha": "2026-12-11T03:00:00.000Z",
+    "fecha": "2026-12-12T03:00:00.000Z",
     "nombre": "Unidad de fomento (UF)",
     "unidad_medida": "Pesos",
-    "valor": 41517.96
+    "valor": 41525.97
   },
   "utm": {
     "codigo": "utm",
