@@ -26,7 +26,7 @@ import {initAuth, puedeVer, puedeEditar, esAdmin, ROLES, SECCIONES, permisosDeRo
         aplicarPermisosUI, setOnAuthReady} from './auth.js';
 import {cargarUsuarios, renderUsuarios, abrirInvitarUsuario, editarUsuario,
         renderPermisosForm, cerrarUsuarioForm, guardarUsuario, aprobarUsuario,
-        desactivarUsuario, US} from './usuarios.js';
+        desactivarUsuario, rechazarUsuario, eliminarUsuario, US} from './usuarios.js';
 import {renderDashboard, setDashMes, setDashCuenta, setDashAcumulado} from './dashboard.js';
 import {renderPerfiles, setNivelPerfil, setTodosPerfil, restablecerPerfil, descartarPerfiles, guardarPerfiles} from './perfiles.js';
 import {renderAuditLog} from './audit.js';
@@ -767,7 +767,7 @@ Object.assign(window,{reiniciarMonitorFS, resumenMonitorFS,
   toggleLoginMode, submitLogin, recuperarPassword, mostrarLogin, logout,
   olvidarNav,
   renderUsuarios, abrirInvitarUsuario, editarUsuario, renderPermisosForm,
-  cerrarUsuarioForm, guardarUsuario, aprobarUsuario, desactivarUsuario, renderAuditLog,
+  cerrarUsuarioForm, guardarUsuario, aprobarUsuario, desactivarUsuario, rechazarUsuario, eliminarUsuario, renderAuditLog,
   renderDashboard, setDashMes, setDashCuenta, setDashAcumulado,
   renderPerfiles, setNivelPerfil, setTodosPerfil, restablecerPerfil, descartarPerfiles, guardarPerfiles, renderIntegridad, migrarAsientosV2,
   // empresa / pdc / indicadores

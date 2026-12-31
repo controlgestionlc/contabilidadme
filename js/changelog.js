@@ -15,6 +15,15 @@ const APP_VERSION='v2026.11.11-0930';
 // Cada entrada describe QUÉ cambia para quien usa el sistema, no qué función se
 // tocó: esto lo lee un contador, no quien programa.
 const CHANGELOG=[
+  {version:'V2.22.40',fecha:'24-12-2026',titulo:'Usuarios: rechazar solicitudes y eliminar fichas',items:[
+    {tipo:'nuevo',txt:'Las solicitudes de acceso pendientes ahora tienen un botón ✖ Rechazar junto a Aprobar. La cuenta queda marcada como RECHAZADA: no puede entrar y, si lo intenta, ve que su solicitud fue rechazada. Se puede aprobar más adelante si hace falta.'},
+    {tipo:'nuevo',txt:'Los usuarios inactivos o rechazados tienen un botón 🗑 Eliminar para quitarlos del listado. Si esa persona vuelve a intentar entrar, aparece otra vez como solicitud pendiente.'},
+  ]},
+  {version:'V2.22.39',fecha:'25-11-2026',titulo:'Menús Mantenedores y Configuración como en la versión nueva',items:[
+    {tipo:'cambio',txt:'Mantenedores ahora reúne Plan de Cuentas, Centros de Costo, Proveedores y Clientes, Auxiliares y Asientos tipo, en ese orden.'},
+    {tipo:'cambio',txt:'Configuración queda con Empresas, Empresa, Balance de Apertura, Importar respaldo, Exportar a Excel, Usuarios y Registro de Actividad. Al final siguen Carga desde Excel, Sistema y Respaldos, Indicadores y Perfiles.'},
+    {tipo:'nuevo',txt:'Asientos tipo abre directamente el editor de plantillas; Importar respaldo abre el selector de archivo y Exportar a Excel descarga el respaldo de inmediato.'},
+  ]},
   {version:'V2.22.38',fecha:'23-11-2026',titulo:'Operación Renta AT 2027',items:[
     {tipo:'cambio',txt:'Declaraciones juradas al calendario del AT 2027 (Res. Ex. SII N°135 de 2026): sueldos (1887), honorarios (1879) y renta presunta (1943) vencen el 29 de marzo; la 1948 el 16, 24 o 29 de marzo, o junto con el F22, según el tipo de propietario; la 1947 el 29 de marzo (sociedades) o junto con el F22 (empresario individual). Si el catálogo de la empresa conservaba las fechas del AT 2026, se actualiza solo; lo editado a mano no se toca.'},
     {tipo:'cambio',txt:'Régimen 14 A con la rebaja de la Ley 21.850: 25,5% en el año comercial 2027, 24% en 2028 y 23% desde 2029, y el crédito de los dueños sube a 70%, 80% y 100%. La renta del AT 2027 (año comercial 2026) sigue con 27% y 65%.'},

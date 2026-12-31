@@ -1,7 +1,7 @@
 // usuarios.js — Gestión de usuarios (solo admin)
 import {toast} from './core.js';
 import {S, AUTH} from './state.js';
-import {FS} from './firebase.js';
+import {FS, logAccion} from './firebase.js';
 import {ROLES, esAdmin, permisosDeRol, SECCIONES} from './auth.js';
 
 const ROLES_VALIDOS=['admin','senior','contador','consulta'];
@@ -62,11 +62,18 @@ async function renderUsuarios(){
 
 function renderRowUsuario(u,esPendiente){
   const rol=ROLES[u.rol]||ROLES.consulta;
-  const estado=u.activo?'<span class="badge bg">ACTIVO</span>':u.pendiente?'<span class="badge" style="background:rgba(255,193,7,.15);color:#ffc107">PENDIENTE</span>':'<span class="badge br">INACTIVO</span>';
+  const estado=u.activo?'<span class="badge bg">ACTIVO</span>':u.pendiente?'<span class="badge" style="background:rgba(255,193,7,.15);color:#ffc107">PENDIENTE</span>':u.rechazado?'<span class="badge br" title="Solicitud de acceso rechazada">RECHAZADO</span>':'<span class="badge br">INACTIVO</span>';
   const ultimo=u.ultimoLogin&&u.ultimoLogin.toDate?u.ultimoLogin.toDate().toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'}):'—';
   const acciones=[];
   if(esPendiente||!u.activo){
     acciones.push(`<button class="btn btn-s" style="padding:3px 7px;font-size:10px" onclick="aprobarUsuario('${u.email}')" title="Elegir su tipo de usuario y activarlo">✅ Aprobar</button>`);
+    // V2.22.40: una solicitud se puede rechazar; un usuario inactivo o
+    // rechazado se puede eliminar del listado.
+    if(esPendiente){
+      acciones.push(`<button class="btn btn-d" style="padding:3px 7px;font-size:10px" onclick="rechazarUsuario('${u.email}')" title="No dar acceso: la cuenta queda bloqueada">✖ Rechazar</button>`);
+    }else if(u.email!==AUTH.user.email){
+      acciones.push(`<button class="btn btn-d" style="padding:3px 7px;font-size:10px" onclick="eliminarUsuario('${u.email}')" title="Quitarlo del listado">🗑 Eliminar</button>`);
+    }
   }else{
     acciones.push(`<button class="btn btn-i" style="padding:3px 7px;font-size:10px" onclick="editarUsuario('${u.email}')">✏️ Editar</button>`);
     if(u.email!==AUTH.user.email){
@@ -174,7 +181,7 @@ async function guardarUsuario(){
     const existente=US.usuarios.find(u=>u.email===email);
     if(US.editEmail){
       // Actualizar
-      const data={nombre,rol,activo:true,pendiente:false};
+      const data={nombre,rol,activo:true,pendiente:false,rechazado:false};
       if(permisos)data.permisos=permisos;
       else data.permisos=firebase.firestore.FieldValue.delete();
       await FS.db.collection('usuarios').doc(email).update(data);
@@ -214,5 +221,40 @@ async function desactivarUsuario(email){
   }catch(e){toast('❌ '+e.message,'e');}
 }
 
+// Rechazar una solicitud: la ficha se conserva marcada como rechazada, así la
+// cuenta queda bloqueada y no vuelve a aparecer como solicitud si la persona
+// intenta entrar de nuevo. Se puede aprobar más adelante si hace falta.
+async function rechazarUsuario(email){
+  if(!esAdmin()){toast('🔒 Solo un administrador puede rechazar solicitudes','e');return;}
+  if(email===AUTH.user.email)return;
+  if(!confirm(`¿Rechazar la solicitud de acceso de ${email}?\n\nNo podrá entrar al sistema. Si intenta ingresar verá que su solicitud fue rechazada.\nSi te equivocaste, puedes aprobarlo después desde el listado.`))return;
+  try{
+    await FS.db.collection('usuarios').doc(email).update({
+      pendiente:false,activo:false,rechazado:true,
+      rechazadoPor:AUTH.user.email,
+      rechazadoEn:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    try{logAccion&&logAccion('Rechazó solicitud de acceso',email);}catch(e){}
+    toast('✖ Solicitud rechazada');
+    await renderUsuarios();
+  }catch(e){toast('❌ '+e.message,'e');}
+}
 
-export {US, cargarUsuarios, cargarContadores, renderUsuarios, renderRowUsuario, abrirInvitarUsuario, editarUsuario, renderPermisosForm, cerrarUsuarioForm, guardarUsuario, aprobarUsuario, desactivarUsuario};
+// Eliminar la ficha de un usuario inactivo o rechazado. Su cuenta de acceso
+// (correo y contraseña) sigue existiendo en Firebase: si vuelve a entrar,
+// aparecerá otra vez como solicitud pendiente.
+async function eliminarUsuario(email){
+  if(!esAdmin()){toast('🔒 Solo un administrador puede eliminar usuarios','e');return;}
+  if(email===AUTH.user.email){toast('⚠️ No puedes eliminarte a ti mismo','e');return;}
+  const u=US.usuarios.find(x=>x.email===email);
+  if(u&&u.activo){toast('⚠️ Desactívalo antes de eliminarlo','e');return;}
+  if(!confirm(`¿Eliminar a ${u?.nombre||email} del listado de usuarios?\n\nOjo: si vuelve a intentar entrar, aparecerá de nuevo como solicitud pendiente. Para bloquearlo, es mejor dejarlo rechazado o inactivo.`))return;
+  try{
+    await FS.db.collection('usuarios').doc(email).delete();
+    try{logAccion&&logAccion('Eliminó usuario',email);}catch(e){}
+    toast('🗑 Usuario eliminado del listado');
+    await renderUsuarios();
+  }catch(e){toast('❌ '+e.message,'e');}
+}
+
+export {US, cargarUsuarios, cargarContadores, renderUsuarios, renderRowUsuario, abrirInvitarUsuario, editarUsuario, renderPermisosForm, cerrarUsuarioForm, guardarUsuario, aprobarUsuario, desactivarUsuario, rechazarUsuario, eliminarUsuario};

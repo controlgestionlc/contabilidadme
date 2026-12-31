@@ -479,6 +479,8 @@ async function verificarUsuarioAutorizado(fbUser){
         errEl.style.display='';loadEl.style.display='none';
         if(userData.pendiente){
           errEl.innerHTML=`⏳ Tu cuenta <strong>${email}</strong> está pendiente de aprobación por un administrador.`;
+        }else if(userData.rechazado){
+          errEl.innerHTML=`🚫 Tu solicitud de acceso con <strong>${email}</strong> fue rechazada. Si crees que es un error, contacta al administrador.`;
         }else{
           errEl.innerHTML=`🚫 Tu acceso ha sido revocado. Contacta al administrador.`;
         }
